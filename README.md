@@ -4,7 +4,22 @@ Plataforma de análise histórica da Bolsa brasileira desenvolvida como **projet
 O projeto reúne um pipeline ETL com validação, análises estatísticas reproduzíveis e oito dashboards interativos
 em Streamlit com visual de terminal financeiro. Os dados vão do Plano Real (07/1994) até 12/2026.
 
-![Visão geral](docs/screenshots/home_1440.png)
+**Aplicação online:** https://b3-historico.streamlit.app
+
+![Visão geral](docs/figuras/fig01_home.png)
+
+## Entrega acadêmica
+
+| Material | Arquivo |
+|---|---|
+| Trabalho acadêmico (Word) | [docs/trabalho_academico.docx](docs/trabalho_academico.docx) |
+| Trabalho acadêmico (PDF) | [docs/trabalho_academico.pdf](docs/trabalho_academico.pdf) |
+| Apresentação (PowerPoint, 16 slides) | [docs/apresentacao_b3_historico.pptx](docs/apresentacao_b3_historico.pptx) |
+| Capturas dos 8 dashboards | [docs/figuras/](docs/figuras/) |
+| Diagnóstico e planejamento | [docs/01_diagnostico.md](docs/01_diagnostico.md) · [docs/02_planejamento.md](docs/02_planejamento.md) |
+| Relatório de qualidade dos dados | [docs/qualidade_dados.md](docs/qualidade_dados.md) |
+
+**Autor:** Dyogo de Andrade Guerreiro · Fortaleza, 2026
 
 ## O que a plataforma responde
 

@@ -28,3 +28,6 @@ Thumbs.db
 .idea/
 data/processed/*.parquet
 !data/processed/_validacao.json
+
+# Arquivos temporários do Office
+~$*
