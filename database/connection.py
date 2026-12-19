@@ -24,7 +24,15 @@ class ConfigError(RuntimeError):
 def _require(value: str | None, name: str) -> str:
     if not value:
         raise ConfigError(f"Variável {name} não configurada (veja .env.example).")
-    return value
+    return _normalize(value)
+
+
+def _normalize(url: str) -> str:
+    """Aceita a URI copiada do painel (postgres:// ou postgresql://) e fixa o driver psycopg2."""
+    for prefix in ("postgresql://", "postgres://"):
+        if url.startswith(prefix):
+            return "postgresql+psycopg2://" + url[len(prefix):]
+    return url
 
 
 @lru_cache(maxsize=1)
@@ -51,7 +59,10 @@ def supabase_reader_engine() -> Engine:
         pool_pre_ping=True,
         pool_size=3,
         max_overflow=2,
-        connect_args={"options": "-c default_transaction_read_only=on -c statement_timeout=30000"},
+        connect_args={
+            "sslmode": "require",
+            "options": "-c default_transaction_read_only=on -c statement_timeout=30000",
+        },
     )
 
 

@@ -33,15 +33,31 @@ TABLES: dict[str, tuple[str, list[str], list[str]]] = {
 
 
 def apply_schema(engine) -> None:
-    with engine.begin() as conn:
+    # cursor cru e sem parâmetros: os scripts usam format('%I'), que o psycopg2
+    # trataria como marcador de parâmetro se recebesse um dicionário
+    raw = engine.raw_connection()
+    try:
+        cur = raw.cursor()
         for f in sorted(SQL_DIR.glob("*.sql")):
-            conn.exec_driver_sql(f.read_text(encoding="utf-8"))
+            cur.execute(f.read_text(encoding="utf-8"))
             log.info("SQL aplicado: %s", f.name)
+        raw.commit()
+    except Exception:
+        raw.rollback()
+        raise
+    finally:
+        raw.close()
 
 
 def _copy_upsert(raw_conn, table: str, keys: list[str], cols: list[str], df: pd.DataFrame) -> None:
     buf = io.StringIO()
-    df[cols].to_csv(buf, index=False, header=False, na_rep="\\N", date_format="%Y-%m-%d")
+    df = df[cols].copy()
+    # inteiros com lacunas viram float no pandas ("497.0"); o COPY rejeita em colunas integer
+    for c in df.select_dtypes("float").columns:
+        s = df[c].dropna()
+        if len(s) and (s == s.round()).all():
+            df[c] = df[c].astype("Int64")
+    df.to_csv(buf, index=False, header=False, na_rep="\\N", date_format="%Y-%m-%d")
     buf.seek(0)
     cur = raw_conn.cursor()
     tmp = f"tmp_{table}"
