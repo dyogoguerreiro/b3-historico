@@ -1,0 +1,16 @@
+# App (Streamlit Cloud) + ETL. Versões mínimas testadas localmente em 19/12/2026.
+streamlit>=1.50,<2
+pandas>=2.2
+numpy>=2.0
+plotly>=6.0
+scipy>=1.13
+scikit-learn>=1.5
+SQLAlchemy>=2.0
+psycopg2-binary>=2.9.9
+pyarrow>=16
+requests>=2.32
+python-dotenv>=1.0
+matplotlib>=3.9
+
+# Desenvolvimento
+pytest>=8

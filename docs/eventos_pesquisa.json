@@ -1,0 +1,189 @@
+[
+  {
+    "id": "crise_mexico_tequila",
+    "nome": "Crise do México / Efeito Tequila",
+    "categoria": "internacional",
+    "inicio": "1994-12-20",
+    "fim": "1995-03-31",
+    "descricao": "A crise cambial mexicana de dezembro de 1994 provocou fuga de capitais de países emergentes. No Brasil, o início de 1995 registrou saída de investimentos associada ao 'efeito tequila' e a maior fuga do mercado brasileiro desde fevereiro de 1990, segundo trabalho acadêmico. O governo reagiu em 1995 com desvalorização controlada do real (cerca de 6%) e alta de juros. Datas exatas de início (20/12/1994) e fim (31/03/1995) são aproximações da janela; não confirmadas dia a dia nas fontes consultadas.",
+    "fontes": [
+      {"titulo": "Mexico and the Exchange rate", "fonte": "Brazilian Journal of Political Economy / FGV", "url": "https://periodicos.fgv.br/bjpe/article/view/96106"},
+      {"titulo": "Boletim FIPE (bif523, pp. 73-75)", "fonte": "FIPE", "url": "https://downloads.fipe.org.br/publicacoes/bif/bif523-73-75.pdf"}
+    ]
+  },
+  {
+    "id": "crise_asiatica_1997",
+    "nome": "Crise asiática e crash de outubro de 1997",
+    "categoria": "internacional",
+    "inicio": "1997-10-27",
+    "fim": "1997-11-17",
+    "descricao": "A crise asiática começou na Tailândia em 1997 e se espalhou por outros países da região (Banco Central do Brasil). Em 27/10/1997 o Ibovespa caiu cerca de 15% (14,98% segundo as fontes) e, em 12/11/1997, perdeu 10,20%. O primeiro circuit breaker da Bovespa é atribuído a esse período; a data exata diverge entre fontes (28/10, 7/11, 12/11 ou 17/11), portanto o fim da janela (17/11) é aproximado.",
+    "fontes": [
+      {"titulo": "1997: A crise asiática que fez a antiga Bovespa adotar o circuit breaker pela primeira vez na história", "fonte": "InfoMoney", "url": "https://www.infomoney.com.br/?p=1537059"},
+      {"titulo": "Relatório do Banco Central 1997 (cap. 6)", "fonte": "Banco Central do Brasil", "url": "https://www.bcb.gov.br/pec/boletim/banual97/rel97-6p.pdf"}
+    ]
+  },
+  {
+    "id": "moratoria_russia_1998",
+    "nome": "Moratória da Rússia",
+    "categoria": "internacional",
+    "inicio": "1998-08-17",
+    "fim": "1998-09-30",
+    "descricao": "Em agosto de 1998 a Rússia decretou moratória de parte da dívida externa e desvalorizou o rublo. Em 10/09/1998 o Ibovespa caiu 15,83% em um dia e houve cinco circuit breakers em menos de um mês, segundo a InfoMoney. O Brasil tinha desequilíbrios fiscais e o ajuste prometido no fim de 1997 não foi entregue. A data de início (17/08) e o fim (30/09) são aproximações; as fontes consultadas dizem apenas 'agosto de 1998'.",
+    "fontes": [
+      {"titulo": "A moratória da Rússia que fez o Ibovespa despencar mais de 15% em um dia e ter cinco circuit breakers em menos de um mês", "fonte": "InfoMoney", "url": "https://www.infomoney.com.br/?p=1553841"},
+      {"titulo": "Boletim FIPE (bif523, pp. 73-75)", "fonte": "FIPE", "url": "https://downloads.fipe.org.br/publicacoes/bif/bif523-73-75.pdf"}
+    ]
+  },
+  {
+    "id": "desvalorizacao_real_1999",
+    "nome": "Desvalorização do real / fim da banda cambial",
+    "categoria": "doméstica-econômica",
+    "inicio": "1999-01-13",
+    "fim": "1999-02-28",
+    "descricao": "Em 13/01/1999 o Banco Central ampliou a banda cambial e o real caiu cerca de 9% no dia; em 15/01/1999 o câmbio passou a flutuar (FMI). O dólar foi de cerca de R$ 1,30 para cerca de R$ 2,20 em 45 dias, até o fim de fevereiro, segundo a FIPE. Uma reportagem afirma que o Bovespa caiu pouco mais de 27% na semana anterior ao anúncio da flutuação; não confirmado em fonte oficial. A data do fim da janela (28/02) é aproximada.",
+    "fontes": [
+      {"titulo": "Brazil in the 1997-1999 Financial Turmoil (NBER, Brazil report)", "fonte": "NBER", "url": "https://www.nber.org/crisis/brazil_report.html"},
+      {"titulo": "Boletim FIPE (bif523, pp. 73-75)", "fonte": "FIPE", "url": "https://downloads.fipe.org.br/publicacoes/bif/bif523-73-75.pdf"},
+      {"titulo": "Brazil and the IMF - Carta de intenções 1999", "fonte": "FMI", "url": "https://www.imf.org/external/np/loi/1999/030899.htm"}
+    ]
+  },
+  {
+    "id": "bolha_internet_11set_apagao_2001",
+    "nome": "Bolha da internet, atentados de 11/09 e racionamento de energia",
+    "categoria": "internacional",
+    "inicio": "2000-03-10",
+    "fim": "2001-12-31",
+    "descricao": "O estouro da bolha ponto com (queda da Nasdaq) levou o Federal Reserve a reduzir juros. Em 11/09/2001 o pregão da Bovespa funcionou só das 10h às 11h15 após os atentados nos EUA. Em 2001 o Brasil teve racionamento de energia (média de cerca de 20% no consumo no Sudeste e Nordeste), com custo estimado pelo TCU em R$ 45 bilhões. A data de início (pico da Nasdaq em 10/03/2000) e o fim (31/12/2001) são aproximações; não confirmadas nas fontes consultadas. Quedas do Ibovespa nesse período não foram confirmadas.",
+    "fontes": [
+      {"titulo": "Atentados do 11 de Setembro imprimiram terror e fecharam bolsas", "fonte": "Suno Notícias", "url": "https://www.suno.com.br/noticias/?p=182793"},
+      {"titulo": "2001: o dia em que o mundo mudou", "fonte": "IstoÉ Dinheiro", "url": "https://istoedinheiro.com.br/2001-o-dia-em-que-o-mundo-mudou-2"},
+      {"titulo": "O ano em que o país enfrentou (racionamento)", "fonte": "IstoÉ Dinheiro", "url": "https://istoedinheiro.com.br/o-ano-em-que-o-pais-enfrentou"}
+    ]
+  },
+  {
+    "id": "eleicao_2002_risco_brasil",
+    "nome": "Eleição presidencial de 2002 e risco-Brasil",
+    "categoria": "doméstica-política",
+    "inicio": "2002-06-01",
+    "fim": "2002-10-31",
+    "descricao": "A ascensão de Lula nas pesquisas ao longo de 2002 elevou o risco-Brasil e o dólar; a campanha divulgou a Carta ao Povo Brasileiro em junho de 2002 para sinalizar respeito a contratos e superávit primário. Lula venceu o segundo turno em 27/10/2002. Valores exatos de risco-Brasil e dólar divergem entre fontes (ex.: dólar a R$ 3,99 em outubro segundo um artigo acadêmico) e não foram confirmados em fonte oficial.",
+    "fontes": [
+      {"titulo": "Eleição presidencial 2002 (relatório do Senado)", "fonte": "Senado Federal", "url": "https://www2.senado.leg.br/jspui/bitstream/id/925292/1/Eleicao_presidencial_P126_R0083.pdf"},
+      {"titulo": "Em outubro de 2002 o primeiro trabalhador da história era eleito presidente do Brasil", "fonte": "Fundação Perseu Abramo", "url": "https://fpabramo.org.br/em-outubro-de-2002-o-primeiro-trabalhador-da-historia-era-eleito-presidente-do-brasil-2/"}
+    ]
+  },
+  {
+    "id": "crise_global_lehman_2008",
+    "nome": "Crise financeira global / Lehman Brothers",
+    "categoria": "internacional",
+    "inicio": "2008-09-15",
+    "fim": "2008-10-31",
+    "descricao": "O Lehman Brothers pediu falência em 15/09/2008 sem socorro específico do Fed, e sua quebra acelerou a crise global. O G-7 acordou em 10/10/2008 cooperar para estabilizar o sistema financeiro. No Brasil, 22/10/2008 foi a maior queda diária do Ibovespa antes de agosto de 2011, segundo reportagem da Exame; o fim da janela (31/10) é aproximado e a magnitude exata da queda de 22/10 não foi confirmada.",
+    "fontes": [
+      {"titulo": "Support for Specific Institutions", "fonte": "Federal Reserve History", "url": "https://www.federalreservehistory.org/essays/support-for-specific-institutions"},
+      {"titulo": "Bolsa abre em forte queda após rebaixamento dos EUA (cita 22/10/2008)", "fonte": "Exame", "url": "https://exame.com/invest/mercados/bolsa-abre-em-forte-queda-apos-rebaixamento-dos-eua/"}
+    ]
+  },
+  {
+    "id": "euro_rebaixamento_eua_2011",
+    "nome": "Crise da dívida da zona do euro e rebaixamento dos EUA",
+    "categoria": "internacional",
+    "inicio": "2011-08-05",
+    "fim": "2011-12-30",
+    "descricao": "A S&P rebaixou a nota dos EUA de AAA para AA+ em 05/08/2011. Em 08/08/2011 o Ibovespa fechou em queda de 8,08%, aos 48.668 pontos, a maior desde 22/10/2008, com mínima intradiária de -9,73% sem acionar o circuit breaker. O Ibovespa encerrou 2011 com queda de 18,11%, com a crise da dívida soberana europeia citada como uma das principais causas.",
+    "fontes": [
+      {"titulo": "Nos jornais: a economia mundial em pânico com a crise americana", "fonte": "Congresso em Foco", "url": "https://www.congressoemfoco.com.br/noticia/89179/nos-jornais-a-economia-mundial-em-panico-com-a-crise-americana"},
+      {"titulo": "Bolsa fecha ano em queda", "fonte": "Tribuna do Norte (Agência Estado)", "url": "https://tribunadonorte.com.br/brasil/bolsa-fecha-ano-em-queda/"}
+    ]
+  },
+  {
+    "id": "recessao_crise_politica_2014_2016",
+    "nome": "Recessão e crise político-econômica (perda do grau de investimento e impeachment)",
+    "categoria": "doméstica-política",
+    "inicio": "2015-09-09",
+    "fim": "2016-08-31",
+    "descricao": "Em setembro de 2015 a S&P rebaixou o Brasil de BBB- para BB+, tirando o grau de investimento (fontes divergem entre 9 e 10/09); em dezembro de 2015 a Fitch fez o mesmo e, em maio de 2016, rebaixou novamente a nota (BB) às vésperas da votação do afastamento de Dilma Rousseff no Senado. A data de 31/08/2016 para o julgamento final do impeachment não foi confirmada nas fontes consultadas. O início da recessão em 2014 e o recorte da janela são aproximações.",
+    "fontes": [
+      {"titulo": "Standard & Poor's rebaixa Brasil e país perde grau de investimento", "fonte": "Agência Brasil", "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2015-09/standardpoors-rebaixa-brasil-e-pais-perde-grau-de-investimento"},
+      {"titulo": "Fitch corta rating do Brasil a BB+ e tira selo de bom pagador do país", "fonte": "Notícias Agrícolas", "url": "https://www.noticiasagricolas.com.br/noticia/166249"},
+      {"titulo": "O Estado de S. Paulo, 06/05/2016, Economia, p. B1 (Fitch)", "fonte": "Senado Federal (clipping)", "url": "https://www2.senado.leg.br/jspui/bitstream/id/522449/1/noticia.html"}
+    ]
+  },
+  {
+    "id": "joesley_day_2017",
+    "nome": "Joesley Day",
+    "categoria": "doméstica-política",
+    "inicio": "2017-05-18",
+    "fim": "2017-05-19",
+    "descricao": "Após a divulgação de gravação de conversa entre Joesley Batista e o então presidente Michel Temer (noite de 17/05/2017), o Ibovespa fechou em 18/05/2017 com queda de 8,83%, aos 61.575 pontos, tendo chegado a cair 10,47% no intradia e acionado circuit breaker, o primeiro desde 2008, segundo a InfoMoney. O dólar teve a maior alta em mais de 14 anos. O fim da janela (19/05) é aproximação.",
+    "fontes": [
+      {"titulo": "Em dia trágico, bolsa cai 8,8% e dólar tem maior alta em 14 anos", "fonte": "Exame", "url": "https://exame.com/mercados/em-dia-tragico-bolsa-cai-88-e-dolar-tem-maior-alta-em-14-anos/"},
+      {"titulo": "Joesley Day: a delação que colocou em xeque a agenda de reformas e fez o Ibovespa derreter", "fonte": "InfoMoney", "url": "https://www.infomoney.com.br/mercados/joesley-day-a-delacao-que-colocou-em-xeque-a-agenda-de-reformas-e-fez-o-ibovespa-derreter-mais-de-10/"},
+      {"titulo": "Denúncias afetam mercado e provocam suspensão do pregão da Bovespa", "fonte": "Agência Brasil", "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2017-05/denuncias-afetam-mercado-e-provocam-suspensao-do-pregao-da-bovespa"}
+    ]
+  },
+  {
+    "id": "greve_caminhoneiros_2018",
+    "nome": "Greve dos caminhoneiros",
+    "categoria": "doméstica-econômica",
+    "inicio": "2018-05-21",
+    "fim": "2018-06-01",
+    "descricao": "Caminhoneiros pararam em 21/05/2018 exigindo redução do preço do diesel e a greve terminou em 01/06/2018 com acordo. Em 28/05/2018 o Ibovespa caiu 4,49% (75.355 pontos), puxado pela Petrobras (-14,6%), pior pregão desde a denúncia contra Temer em 2017, segundo a Gazeta do Povo. A estatal perdeu R$ 115,6 bilhões em valor de mercado em menos de uma semana (STJ); o IBGE registrou a maior queda da indústria desde 2008 no período.",
+    "fontes": [
+      {"titulo": "Esforço de proteger a Petrobras é em vão: bolsa afunda, títulos caem e dólar bate R$ 3,72", "fonte": "Gazeta do Povo", "url": "https://www.gazetadopovo.com.br/economia/livre-iniciativa/esforco-de-proteger-a-petrobras-e-em-vao-bolsa-afunda-titulos-caem-e-dolar-bate-r-372-esitiq54d9e1em4vndkut4k1l/"},
+      {"titulo": "Greve dos caminhoneiros leva indústria a ter a maior queda desde 2008", "fonte": "Agência IBGE de Notícias", "url": "https://agenciadenoticias.ibge.gov.br/agencia-noticias/21622-greve-dos-caminhoneiros-leva-industria-a-ter-a-maior-queda-desde-2008.html"}
+    ]
+  },
+  {
+    "id": "covid19_circuit_breakers_2020",
+    "nome": "Pandemia de COVID-19 e circuit breakers de março de 2020",
+    "categoria": "sanitária",
+    "inicio": "2020-03-09",
+    "fim": "2020-03-23",
+    "descricao": "Com a OMS classificando o coronavírus como pandemia, o Ibovespa acionou circuit breaker em 9, 11 e 12/03/2020. Em 12/03/2020 fechou em queda de 14,78%, aos 72.582,53 pontos, com dois circuit breakers no dia, a pior queda desde 1998. Houve seis acionamentos em março, segundo a Forbes Brasil. O fim da janela (23/03, fundo do mercado) não foi confirmado nas fontes consultadas.",
+    "fontes": [
+      {"titulo": "Pânico faz bolsa fechar em queda de mais de 15% em sessão com 2 circuit breakers", "fonte": "Money Times", "url": "https://www.moneytimes.com.br/panico-faz-bolsa-fechar-em-queda-de-mais-de-15-em-sessao-com-2-circuit-breakers/"},
+      {"titulo": "Fechamento do Ibovespa e dólar em 12/03/2020", "fonte": "Seu Dinheiro", "url": "https://www.seudinheiro.com/2020/bolsa-dolar/fechamento-ibovespa-dolar12-03"},
+      {"titulo": "Ibovespa acelera queda e aciona circuit breaker pela 6ª vez em março", "fonte": "Forbes Brasil", "url": "https://forbes.com.br/colunas/2020/03/ibovespa-acelera-queda-e-aciona-circuit-breaker-pela-6a-vez-em-marco/"}
+    ]
+  },
+  {
+    "id": "ciclo_alta_selic_2021_2022",
+    "nome": "Ciclo de alta da Selic de 2021-2022 e inflação",
+    "categoria": "política-monetária",
+    "inicio": "2021-03-17",
+    "fim": "2022-08-03",
+    "descricao": "O Copom iniciou em 17/03/2021 o ciclo de alta, de 2% a.a. para 2,75%. Em 03/08/2022 elevou a Selic de 13,25% para 13,75%, a 12ª alta consecutiva e a maior desde 2017; em setembro de 2022 manteve a taxa. Desde a mínima a taxa subiu 11,75 p.p. Dados de inflação (IPCA) do período não foram confirmados nesta pesquisa.",
+    "fontes": [
+      {"titulo": "Copom eleva juros básicos da economia para 13,75% ao ano", "fonte": "Agência Brasil", "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2022-08/copom-eleva-juros-basicos-da-economia-para-1375-ao-ano"},
+      {"titulo": "Copom mantém Selic em 13,75% ao ano após doze altas seguidas", "fonte": "CNN Brasil", "url": "https://www.cnnbrasil.com.br/business/copom-mantem-selic-em-1375-ao-ano-apos-doze-altas-seguidas/"}
+    ]
+  },
+  {
+    "id": "tarifaco_trump_2025",
+    "nome": "Tarifaço dos EUA de 50% sobre o Brasil",
+    "categoria": "geopolítica",
+    "inicio": "2025-07-09",
+    "fim": "2025-08-01",
+    "descricao": "Em 09/07/2025 (após o fechamento) o presidente Donald Trump anunciou tarifa de 50% sobre produtos brasileiros, com vigência prevista para 01/08/2025. No dia seguinte o Ibovespa caiu cerca de 1,3% (137.481 pontos, segundo uma fonte) e o dólar chegou a R$ 5,50. O índice perdeu 4,17% em julho, pior mês de 2025, segundo o Money Times. Embraer, Suzano e Tupy foram citadas como mais expostas. O desfecho posterior da tarifa não foi confirmado nesta pesquisa.",
+    "fontes": [
+      {"titulo": "Ibovespa recua e dólar sobe a R$ 5,55 com tarifas de Trump", "fonte": "Bloomberg Línea", "url": "https://www.bloomberglinea.com.br/mercados/ibovespa-recua-e-dolar-sobe-a-r-555-apos-trump-anunciar-tarifas-ao-brasil/"},
+      {"titulo": "Após EUA anunciarem tarifas de 50%, Ibovespa recua e dólar sobe", "fonte": "Forbes Brasil", "url": "https://forbes.com.br/forbes-money/2025/07/apos-eua-anunciarem-tarifas-de-50-ibovespa-recua-e-dolar-sobe/"},
+      {"titulo": "Ibovespa julho 2025", "fonte": "Money Times", "url": "https://www.moneytimes.com.br/ibovespa-julho-25-lils/"}
+    ]
+  },
+  {
+    "id": "reeleicao_lula_2026_crash",
+    "nome": "Reeleição de Lula e crash do Ibovespa em 26/10/2026",
+    "categoria": "doméstica-política",
+    "inicio": "2026-10-26",
+    "fim": "2026-10-27",
+    "descricao": "Lula foi reeleito no segundo turno de 25/10/2026 contra Flávio Bolsonaro (PL); o mercado vinha apostando na vitória de Flávio e o Ibovespa havia feito máxima de fechamento de 209.066,90 pontos em 09/10. Em 26/10/2026 a B3 acionou circuit breaker de 30 minutos e o Ibovespa fechou em queda de 13,88% (176.608,23 pontos; mínima de 169.516,43), a maior desde março de 2020, enquanto o dólar subiu 8,21% a R$ 5,403, a maior alta diária desde janeiro de 1999. As empresas listadas perderam R$ 734 bilhões em valor de mercado. A queda de ~14,5% do BOVA11 e de 50-60% em ações domésticas não foram confirmadas (as fontes citam -13,88% para o índice). Em 27/10 houve acomodação (Ibovespa -0,51%).",
+    "fontes": [
+      {"titulo": "Lula, queda do Ibovespa e circuit breaker nas eleições", "fonte": "Forbes Brasil", "url": "https://forbes.com.br/forbes-money/2026/10/lula-queda-ibovespa-circuit-breaker-eleicoes/"},
+      {"titulo": "Ibovespa 26/10/26", "fonte": "Money Times", "url": "https://www.moneytimes.com.br/ibovespa-26-10-26-lils/"},
+      {"titulo": "Ressaca eleitoral faz Ibovespa despencar 13% e real perder força", "fonte": "O Povo", "url": "https://mais.opovo.com.br/jornal/economia/2026/10/27/ressaca-eleitoral-faz-ibovespa-despencar-13-e-real-perder-forca.html"}
+    ]
+  }
+]

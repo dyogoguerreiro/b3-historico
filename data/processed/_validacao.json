@@ -1,0 +1,108 @@
+{
+  "executado_em": "2026-12-19T10:22:44",
+  "aprovado": true,
+  "checks": [
+    {
+      "nome": "indice_diario: chave única ['serie', 'data']",
+      "ok": true,
+      "detalhe": "0 duplicados",
+      "critico": true
+    },
+    {
+      "nome": "indice_diario: sem nulos em ['fechamento']",
+      "ok": true,
+      "detalhe": "0 nulos",
+      "critico": true
+    },
+    {
+      "nome": "indice_diario: preços positivos",
+      "ok": true,
+      "detalhe": "fechamento > 0",
+      "critico": true
+    },
+    {
+      "nome": "IBOV cobre 1994-07 até o último pregão",
+      "ok": true,
+      "detalhe": "1994-07-04 → 2026-12-18",
+      "critico": true
+    },
+    {
+      "nome": "IBOV sem quebra de escala residual",
+      "ok": true,
+      "detalhe": "máx |retorno| = 33.41%",
+      "critico": true
+    },
+    {
+      "nome": "IBOV B3 x Yahoo (conferência)",
+      "ok": true,
+      "detalhe": "8038 dias comuns, razão mediana 1.0000, correlação dos retornos 0.9990",
+      "critico": true
+    },
+    {
+      "nome": "precos_diario: chave única ['ticker', 'data']",
+      "ok": true,
+      "detalhe": "0 duplicados",
+      "critico": true
+    },
+    {
+      "nome": "precos_diario: sem nulos em ['fechamento']",
+      "ok": true,
+      "detalhe": "0 nulos",
+      "critico": true
+    },
+    {
+      "nome": "retorno_mensal: chave única ['ticker', 'mes']",
+      "ok": true,
+      "detalhe": "0 duplicados",
+      "critico": true
+    },
+    {
+      "nome": "ativos: chave única ['ticker']",
+      "ok": true,
+      "detalhe": "0 duplicados",
+      "critico": true
+    },
+    {
+      "nome": "macro_diario: chave única ['data']",
+      "ok": true,
+      "detalhe": "0 duplicados",
+      "critico": true
+    },
+    {
+      "nome": "CDI diário plausível (0 a 1% a.d.)",
+      "ok": true,
+      "detalhe": "faixa",
+      "critico": true
+    },
+    {
+      "nome": "Datas não futuras",
+      "ok": true,
+      "detalhe": "2026-12-18",
+      "critico": true
+    },
+    {
+      "nome": "Retornos finitos",
+      "ok": true,
+      "detalhe": "sem inf",
+      "critico": true
+    },
+    {
+      "nome": "Saltos suspeitos registrados (informativo)",
+      "ok": true,
+      "detalhe": "3913 retornos excluídos em 487 ativos",
+      "critico": false
+    }
+  ],
+  "linhas": {
+    "indice_diario": 30448,
+    "amplitude": 8037,
+    "mercado_diario": 8039,
+    "macro_diario": 8147,
+    "macro_mensal": 390,
+    "eventos": 15,
+    "ativos": 4622,
+    "precos_diario": 797065,
+    "retorno_mensal": 140148,
+    "saltos_suspeitos": 3913
+  }
+}
