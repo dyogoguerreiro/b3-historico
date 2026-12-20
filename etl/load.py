@@ -34,6 +34,8 @@ TABLES: dict[str, tuple[str, list[str], list[str]]] = {
                                       "nota_fundamentos", "nota_noticias", "motivos", "regime", "status"]),
     "fato_patrimonio_agentes": ("patrimonio_agentes", ["data"], ["data", "caixa", "posicoes", "total", "exposicao_pct", "regime"]),
 }
+# tabelas que o Trader recalcula: apaga a janela recebida antes do upsert (evita sinais duplicados)
+SUBSTITUIR = {"fato_sinal": "delete from b3hist.fato_sinal where data >= %s"}
 # tabelas diárias: o que sai da janela do Trader é apagado no Supabase (plano gratuito tem 500 MB)
 LIMPEZA = {
     "fato_noticia": "delete from b3hist.fato_noticia where publicado < now() - interval '90 days'",
@@ -61,6 +63,10 @@ def apply_schema(engine) -> None:
 def _copy_upsert(raw_conn, table: str, keys: list[str], cols: list[str], df: pd.DataFrame) -> None:
     buf = io.StringIO()
     df = df[cols].copy()
+    # datas com hora (timestamptz): o date_format abaixo cortaria a hora, então vão como texto ISO
+    for c in df.columns:
+        if isinstance(df[c].dtype, pd.DatetimeTZDtype):
+            df[c] = df[c].dt.strftime("%Y-%m-%d %H:%M:%S%z")
     # inteiros com lacunas viram float no pandas ("497.0"); o COPY rejeita em colunas integer
     for c in df.select_dtypes("float").columns:
         s = df[c].dropna()
@@ -98,6 +104,8 @@ def load(tables: list[str] | None = None) -> dict[str, int]:
             df = df[df["ticker"].isin(ativos.loc[ativos["no_universo"], "ticker"])]
         raw = engine.raw_connection()
         try:
+            if table in SUBSTITUIR and len(df):  # o Trader refaz os sinais do dia: troca a janela inteira
+                raw.cursor().execute(SUBSTITUIR[table], (df["data"].min(),))
             _copy_upsert(raw, table, keys, cols, df)
             if table in LIMPEZA:
                 raw.cursor().execute(LIMPEZA[table])
