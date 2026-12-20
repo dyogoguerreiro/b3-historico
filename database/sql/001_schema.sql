@@ -87,6 +87,48 @@ create table if not exists b3hist.dim_evento (
     check (fim >= inicio)
 );
 
+-- Notícias do dia (coletadas no Trader por trader/noticias.py; o app mostra os últimos 90 dias)
+create table if not exists b3hist.fato_noticia (
+    id         text primary key,
+    publicado  timestamptz,
+    regiao     text not null,
+    fonte      text not null,
+    titulo     text not null,
+    link       text not null,
+    temas      text,
+    tickers    text,
+    tom        smallint not null default 0,
+    impacto    smallint not null default 0
+);
+
+-- Sinais dos agentes (trader/agentes.py, modo simulado) e patrimônio da carteira simulada
+create table if not exists b3hist.fato_sinal (
+    id                bigint primary key,
+    data              date not null,
+    ticker            text not null,
+    acao              text not null,
+    preco_ref         double precision,
+    stop              double precision,
+    alvo              double precision,
+    quantidade        integer,
+    nota              double precision,
+    nota_tecnico      double precision,
+    nota_fundamentos  double precision,
+    nota_noticias     double precision,
+    motivos           text,
+    regime            text,
+    status            text
+);
+
+create table if not exists b3hist.fato_patrimonio_agentes (
+    data           date primary key,
+    caixa          double precision,
+    posicoes       double precision,
+    total          double precision,
+    exposicao_pct  double precision,
+    regime         text
+);
+
 create table if not exists b3hist.meta_carga (
     id            bigint generated always as identity primary key,
     tabela        text not null,

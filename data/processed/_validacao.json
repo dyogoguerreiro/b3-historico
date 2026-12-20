@@ -1,5 +1,5 @@
 {
-  "executado_em": "2026-12-19T10:49:43",
+  "executado_em": "2026-12-20T12:27:57",
   "aprovado": true,
   "checks": [
     {
@@ -94,15 +94,18 @@
     }
   ],
   "linhas": {
-    "indice_diario": 30448,
-    "amplitude": 8037,
-    "mercado_diario": 8039,
+    "indice_diario": 30464,
+    "amplitude": 8041,
+    "mercado_diario": 8043,
     "macro_diario": 8147,
     "macro_mensal": 390,
     "eventos": 15,
-    "ativos": 4622,
-    "precos_diario": 797065,
-    "retorno_mensal": 140148,
-    "saltos_suspeitos": 3913
+    "ativos": 4627,
+    "precos_diario": 797665,
+    "retorno_mensal": 140149,
+    "saltos_suspeitos": 3913,
+    "noticias": 492,
+    "sinais": 15,
+    "patrimonio_agentes": 1
   }
 }

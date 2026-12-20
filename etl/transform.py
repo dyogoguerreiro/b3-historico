@@ -166,6 +166,18 @@ def market_daily(raw: pd.DataFrame) -> pd.DataFrame:
 
 
 # ------------------------------------------------------------------ orquestração
+def diarios() -> dict[str, pd.DataFrame]:
+    """Notícias, sinais dos agentes e patrimônio simulado: passam direto (já vêm tratados do Trader)."""
+    out = {}
+    for nome, arq in (("noticias", "trader_noticias"), ("sinais", "trader_sinais"), ("patrimonio_agentes", "trader_patrimonio")):
+        p = RAW_DIR / f"{arq}.parquet"
+        df = pd.read_parquet(p) if p.exists() else pd.DataFrame()
+        if nome == "noticias" and len(df):
+            df["publicado"] = pd.to_datetime(df["publicado"], utc=True)
+        out[nome] = df
+    return out
+
+
 def run() -> dict[str, pd.DataFrame]:
     ibov = ibovespa(_raw("ibov_b3"))
     eqw, amp = equal_weight(_raw("trader_indice_mercado"))
@@ -179,6 +191,7 @@ def run() -> dict[str, pd.DataFrame]:
         "macro_mensal": macro_m,
         "eventos": events(),
         **assets(_raw("trader_precos"), _raw("trader_ativos")),
+        **diarios(),
     }
     PROCESSED_DIR.mkdir(parents=True, exist_ok=True)
     for name, df in out.items():

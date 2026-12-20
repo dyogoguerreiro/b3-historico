@@ -38,6 +38,16 @@ def extract_trader() -> dict[str, int]:
         out["trader_volume_mercado"] = len(_save(pd.read_sql(q.TRADER_VOLUME_MERCADO, conn, params=p), "trader_volume_mercado"))
         params = {"inicio": ANALYSIS_START, "min_vol": MIN_AVG_VOLUME, "min_pregoes": MIN_TRADING_DAYS}
         out["trader_precos"] = len(_save(pd.read_sql(q.TRADER_PRECOS_UNIVERSO, conn, params=params), "trader_precos"))
+    # notícias e agentes (schemas do Trader criados pela atualização diária); ausentes = tabela vazia
+    for nome, consulta in (("trader_noticias", q.TRADER_NOTICIAS), ("trader_sinais", q.TRADER_SINAIS),
+                           ("trader_patrimonio", q.TRADER_PATRIMONIO)):
+        try:
+            with eng.connect() as c2:
+                df = pd.read_sql(consulta, c2)
+        except Exception as exc:  # noqa: BLE001
+            log.warning("%s indisponível (%s): gravando vazio", nome, type(exc).__name__)
+            df = pd.DataFrame()
+        out[nome] = len(_save(df, nome))
     return out
 
 

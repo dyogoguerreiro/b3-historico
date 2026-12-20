@@ -63,6 +63,34 @@ TRADER_VOLUME_MERCADO = text(
     """
 )
 
+# Notícias e agentes: tabelas criadas pelo Trader; se ainda não existirem, o extract grava vazio
+TRADER_NOTICIAS = text(
+    """
+    select id, publicado, regiao, fonte, titulo, link, array_to_string(temas, ',') as temas,
+           array_to_string(tickers, ',') as tickers, tom, impacto
+    from noticias.noticia
+    where publicado >= now() - interval '90 days'
+    """
+)
+
+TRADER_SINAIS = text(
+    """
+    select id, data, ticker, acao, preco_ref::float8 as preco_ref, stop::float8 as stop, alvo::float8 as alvo, quantidade,
+           nota::float8 as nota, nota_tecnico::float8 as nota_tecnico, nota_fundamentos::float8 as nota_fundamentos,
+           nota_noticias::float8 as nota_noticias, motivos::text as motivos, regime, status
+    from agentes.sinal
+    where data >= current_date - 180
+    """
+)
+
+TRADER_PATRIMONIO = text(
+    """
+    select data, caixa::float8 as caixa, posicoes::float8 as posicoes, total::float8 as total,
+           exposicao_pct::float8 as exposicao_pct, regime
+    from agentes.patrimonio
+    """
+)
+
 # ---------------------------------------------------------------- Supabase (leitura pelo app)
 ALLOWED_TABLES = {
     "dim_ativo",
@@ -75,6 +103,9 @@ ALLOWED_TABLES = {
     "fato_macro_mensal",
     "fato_mercado_diario",
     "meta_carga",
+    "fato_noticia",
+    "fato_sinal",
+    "fato_patrimonio_agentes",
 }
 
 APP_PRECOS_ATIVOS = text(

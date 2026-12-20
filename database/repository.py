@@ -28,8 +28,11 @@ PARQUET = {
     "fato_mercado_diario": "mercado_diario",
     "fato_macro_diario": "macro_diario",
     "fato_macro_mensal": "macro_mensal",
+    "fato_noticia": "noticias",
+    "fato_sinal": "sinais",
+    "fato_patrimonio_agentes": "patrimonio_agentes",
 }
-DATE_COLS = ("data", "mes", "inicio", "fim", "primeira_data", "ultima_data", "executado_em")
+DATE_COLS = ("data", "mes", "inicio", "fim", "primeira_data", "ultima_data", "executado_em", "publicado")
 
 
 class DataUnavailable(RuntimeError):
@@ -54,8 +57,8 @@ def _engine():
 def _fix_dates(df: pd.DataFrame) -> pd.DataFrame:
     for c in DATE_COLS:
         if c in df.columns:
-            df[c] = pd.to_datetime(df[c], utc=(c == "executado_em"))
-            if c == "executado_em":
+            df[c] = pd.to_datetime(df[c], utc=(c in ("executado_em", "publicado")))
+            if c in ("executado_em", "publicado"):
                 df[c] = df[c].dt.tz_convert("America/Sao_Paulo").dt.tz_localize(None)
     return df
 
@@ -70,7 +73,10 @@ def load_table(name: str) -> pd.DataFrame:
         else:
             if name == "meta_carga":
                 return pd.DataFrame()
-            df = pd.read_parquet(PROCESSED_DIR / f"{PARQUET[name]}.parquet")
+            p = PROCESSED_DIR / f"{PARQUET[name]}.parquet"
+            if not p.exists():
+                return pd.DataFrame()
+            df = pd.read_parquet(p)
     except DataUnavailable:
         raise
     except Exception as exc:  # noqa: BLE001

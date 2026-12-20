@@ -32,6 +32,8 @@ em Streamlit com visual de terminal financeiro. Os dados vão do Plano Real (07/
 | **Ciclos de mercado** | Datação de bull e bear markets (regra dos 20%), recuperações, consolidações e períodos de alta volatilidade, com conferência por K-Means. |
 | **Comparação histórica** | Dois períodos lado a lado em Base 100 e desempenho sob juros altos ou baixos e inflação alta ou controlada. |
 | **Análise de ativos** | Ranking, risco × retorno, correlação e setores de mais de 1.300 ações e FII líquidos. |
+| **Notícias** | Quais notícias do Brasil e do mundo (juros, câmbio, fiscal, commodities, geopolítica, empresas) podem mexer com a bolsa hoje? |
+| **Sinais dos agentes** | O que os agentes de mercado, técnico, fundamentos, notícias e risco recomendam no último pregão (carteira simulada)? |
 | **Metodologia e dados** | Fontes, fórmulas, regras de integridade, validação do ETL e limitações. |
 
 Principais resultados (Ibovespa, 04/07/1994 a 18/12/2026):
@@ -39,6 +41,13 @@ Principais resultados (Ibovespa, 04/07/1994 a 18/12/2026):
 - **Anos extremos:** o melhor ano foi **1999 (+151,9%)** e o pior, **2008 (−41,2%)**.
 - **Comparação com a renda fixa:** o Sharpe contra o CDI foi de apenas **0,08**. No período todo, o índice praticamente empatou com a renda fixa ajustada ao risco.
 - **Recuperação mais longa:** depois do topo de 2008, o índice levou cerca de **9 anos** (2.195 pregões a partir do fundo) para voltar ao mesmo nível.
+
+## Atualização diária automática
+
+Desde 20/12/2026 o app faz parte do projeto **TRADER**. Todo dia às 07:30 uma tarefa do Windows roda `etl/diario.py` do TRADER:
+baixa o pregão novo da B3 (COTAHIST diário), atualiza Selic/IPCA (Banco Central), DFP/ITR da CVM e proventos aos sábados,
+remonta a base de análise, coleta as notícias, roda os agentes (modo simulado) e executa `python -m etl.run_pipeline --load`,
+que publica tudo no Supabase. O app online lê do Supabase, então mostra os dados do último pregão sem novo deploy.
 
 ## Tecnologias
 

@@ -29,6 +29,15 @@ TABLES: dict[str, tuple[str, list[str], list[str]]] = {
     "fato_macro_diario": ("macro_diario", ["data"], ["data", "cdi_dia", "cdi_aa", "selic_meta_aa"]),
     "fato_macro_mensal": ("macro_mensal", ["mes"], ["mes", "ipca_mes", "ipca_12m", "cdi_mes", "cdi_12m"]),
     "dim_evento": ("eventos", ["id"], ["id", "nome", "categoria", "inicio", "fim", "descricao", "fontes"]),
+    "fato_noticia": ("noticias", ["id"], ["id", "publicado", "regiao", "fonte", "titulo", "link", "temas", "tickers", "tom", "impacto"]),
+    "fato_sinal": ("sinais", ["id"], ["id", "data", "ticker", "acao", "preco_ref", "stop", "alvo", "quantidade", "nota", "nota_tecnico",
+                                      "nota_fundamentos", "nota_noticias", "motivos", "regime", "status"]),
+    "fato_patrimonio_agentes": ("patrimonio_agentes", ["data"], ["data", "caixa", "posicoes", "total", "exposicao_pct", "regime"]),
+}
+# tabelas diárias: o que sai da janela do Trader é apagado no Supabase (plano gratuito tem 500 MB)
+LIMPEZA = {
+    "fato_noticia": "delete from b3hist.fato_noticia where publicado < now() - interval '90 days'",
+    "fato_sinal": "delete from b3hist.fato_sinal where data < current_date - 180",
 }
 
 
@@ -77,7 +86,11 @@ def load(tables: list[str] | None = None) -> dict[str, int]:
     # dim_ativo primeiro (chave estrangeira das tabelas de fato); inclui ETFs como tipo ETF
     for table in tables or list(TABLES):
         source, keys, cols = TABLES[table]
-        df = pd.read_parquet(PROCESSED_DIR / f"{source}.parquet")
+        path = PROCESSED_DIR / f"{source}.parquet"
+        df = pd.read_parquet(path) if path.exists() else pd.DataFrame(columns=cols)
+        if df.empty and table in LIMPEZA | {"fato_patrimonio_agentes": ""}:
+            log.info("Sem dados para %s: pulando", table)
+            continue
         if table == "dim_ativo":
             df = df[df["no_universo"] | df["serie_diaria"]]
         if table == "fato_retorno_mensal":
@@ -86,6 +99,8 @@ def load(tables: list[str] | None = None) -> dict[str, int]:
         raw = engine.raw_connection()
         try:
             _copy_upsert(raw, table, keys, cols, df)
+            if table in LIMPEZA:
+                raw.cursor().execute(LIMPEZA[table])
             raw.commit()
             status, msg = "ok", None
             done[table] = len(df)

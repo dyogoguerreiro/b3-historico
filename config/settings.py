@@ -14,6 +14,8 @@ from dotenv import load_dotenv
 
 ROOT = Path(__file__).resolve().parents[1]
 load_dotenv(ROOT / ".env", override=False)
+# Segredos ficam fora do servidor, no computador do banco (não vão para o Z: nem para o GitHub)
+load_dotenv(Path(os.getenv("TRADER_SEGREDOS", "C:/TRADER/segredos")) / ".env", override=False)
 
 DATA_DIR = ROOT / "data"
 RAW_DIR = DATA_DIR / "raw"

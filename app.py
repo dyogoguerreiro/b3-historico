@@ -18,7 +18,7 @@ st.set_page_config(
 from components import data  # noqa: E402
 from components.filters import global_filters  # noqa: E402
 from components.layout import inject_css  # noqa: E402
-from dashboards import assets, comparisons, crises, cycles, highs_lows, methodology, overview, risk  # noqa: E402
+from dashboards import agents, assets, comparisons, crises, cycles, highs_lows, methodology, news, overview, risk  # noqa: E402
 from database.repository import DataUnavailable  # noqa: E402
 
 logging.basicConfig(level=logging.INFO)
@@ -36,6 +36,10 @@ pages = {
         st.Page(overview.render, title="Visão geral", icon=":material/monitoring:", url_path="visao-geral", default=True),
         st.Page(highs_lows.render, title="Altas e baixas", icon=":material/swap_vert:", url_path="altas-baixas"),
         st.Page(crises.render, title="Crises e eventos", icon=":material/warning:", url_path="crises"),
+    ],
+    "Dia a dia": [
+        st.Page(news.render, title="Notícias", icon=":material/newspaper:", url_path="noticias"),
+        st.Page(agents.render, title="Sinais dos agentes", icon=":material/smart_toy:", url_path="agentes"),
     ],
     "Risco e ciclos": [
         st.Page(risk.render, title="Volatilidade e risco", icon=":material/ssid_chart:", url_path="risco"),
